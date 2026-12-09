@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Rate Limiter Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">DRL</div>
+            <div>
+                <h2>RATE LIMITER</h2>
+                <p>CONTROL CENTER</p>
+            </div>
+        </div>
+
+        <div class="nav-heading">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-link active">▦ <span>Dashboard</span></a>
+            <a href="#analytics" class="nav-link">◉ <span>Analytics</span></a>
+            <a href="#rate-limits" class="nav-link">⚙ <span>Custom Rate Limit</span></a>
+            <a href="#api-logs" class="nav-link">▤ <span>API Request Logs</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-indicator"></div>
+            <div>
+                <strong>Distributed System</strong>
+                <p>Admin Panel</p>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-content">
+
+        <header>
+            <div>
+                <p class="header-label">ADMINISTRATION / MONITORING</p>
+                <h1>Distributed Rate Limiter</h1>
+                <p>Monitor API traffic and manage request limits.</p>
+            </div>
+            <div class="header-tag">DRL DASHBOARD</div>
+        </header>
+
+        <main>
+
+            <section id="overview">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">SYSTEM OVERVIEW</p>
+                        <h2>Dashboard Statistics</h2>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="card stat-total">
+                        <span class="stat-icon">↗</span>
+                        <h3>Total Requests</h3>
+                        <p id="total">0</p>
+                    </div>
+
+                    <div class="card stat-allowed">
+                        <span class="stat-icon">✓</span>
+                        <h3>Allowed Requests</h3>
+                        <p id="allowed">0</p>
+                    </div>
+
+                    <div class="card stat-blocked">
+                        <span class="stat-icon">⊘</span>
+                        <h3>Blocked Requests</h3>
+                        <p id="blocked">0</p>
+                    </div>
+
+                    <div class="card stat-users">
+                        <span class="stat-icon">♙</span>
+                        <h3>Active Users</h3>
+                        <p id="users">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="analytics">
+                <p class="section-label">TRAFFIC ANALYSIS</p>
+                <h2 class="section-title">Request Analytics</h2>
+
+                <div class="analytics-grid">
+
+                    <div class="chart-card">
+                        <p class="section-label">REQUEST DISTRIBUTION</p>
+                        <h2>Request Status Overview</h2>
+                        <div class="chart-container">
+                            <canvas id="requestChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <p class="section-label">LIVE TRAFFIC</p>
+                        <h2>API Requests Over Time</h2>
+                        <div class="chart-container">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <p class="section-label">REQUEST COMPARISON</p>
+                        <h2>Allowed vs Blocked</h2>
+                        <div class="chart-container">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="logs-card" id="rate-limits">
+                <p class="section-label">CONFIGURATION</p>
+                <h2>Custom User Rate Limit</h2>
+
+                <form id="limitForm">
+                    <label for="limitUserId">User ID</label>
+                    <input id="limitUserId" type="text"
+                        placeholder="e.g. test_user_002" required>
+
+                    <label for="requestLimit">Request Limit</label>
+                    <input id="requestLimit" type="number"
+                        min="1" value="20" required>
+
+                    <label for="windowSeconds">Window (seconds)</label>
+                    <input id="windowSeconds" type="number"
+                        min="1" value="60" required>
+
+                    <button type="submit">Update Rate Limit</button>
+                    <p id="limitMessage"></p>
+                </form>
+            </section>
+
+            <section class="logs-card" id="api-logs">
+                <p class="section-label">ACTIVITY MONITOR</p>
+                <h2>Recent API Request Logs</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User ID</th>
+                                <th>Endpoint</th>
+                                <th>Status</th>
+                                <th>Request Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTable">
+                            <tr>
+                                <td colspan="5">Loading logs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+
+<script>
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.forEach(item => item.classList.remove("active"));
+            link.classList.add("active");
+        });
+    });
+</script>
+
+</body>
+</html>
